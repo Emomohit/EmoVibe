@@ -1955,7 +1955,7 @@ fun PlayerPlaybackControls(
                             tint = textBackgroundColor.copy(
                                 alpha = if (canSkipPrevious) 1f else 0.4f
                             ),
-                            modifier = Modifier.size(44.dp)
+                            modifier = Modifier.size(36.dp)
                         )
                     }
                 }
@@ -1971,10 +1971,14 @@ fun PlayerPlaybackControls(
                     },
                     shape = CircleShape,
                     color = Color.Transparent,
-                    modifier = Modifier.size(72.dp)
+                    modifier = Modifier.height(64.dp).width(160.dp)
                 ) {
                     Box(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.15f))
+                            .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         if (isLoading) {
@@ -1983,18 +1987,27 @@ fun PlayerPlaybackControls(
                                 color = textBackgroundColor,
                             )
                         } else {
-                            Icon(
-                                painter = painterResource(
-                                    when {
-                                        playbackState == STATE_ENDED -> R.drawable.replay
-                                        isPlaying -> R.drawable.pause
-                                        else -> R.drawable.play
-                                    }
-                                ),
-                                contentDescription = null,
-                                tint = textBackgroundColor,
-                                modifier = Modifier.size(52.dp)
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    painter = painterResource(
+                                        when {
+                                            playbackState == STATE_ENDED -> R.drawable.replay
+                                            isPlaying -> R.drawable.pause
+                                            else -> R.drawable.play
+                                        }
+                                    ),
+                                    contentDescription = null,
+                                    tint = textBackgroundColor,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isPlaying) "Pause" else "Play",
+                                    color = textBackgroundColor,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
@@ -2016,7 +2029,7 @@ fun PlayerPlaybackControls(
                             tint = textBackgroundColor.copy(
                                 alpha = if (canSkipNext) 1f else 0.4f
                             ),
-                            modifier = Modifier.size(44.dp)
+                            modifier = Modifier.size(36.dp)
                         )
                     }
                 }
