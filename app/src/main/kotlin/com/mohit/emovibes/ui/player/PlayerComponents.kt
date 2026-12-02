@@ -113,6 +113,8 @@ import com.mohit.emovibes.ui.component.BottomSheetState
 import com.mohit.emovibes.ui.component.MenuState
 import com.mohit.emovibes.ui.component.PlayerSliderTrack
 import com.mohit.emovibes.ui.component.ResizableIconButton
+import com.mohit.emovibes.ui.component.liquidGlassStyle
+import com.mohit.emovibes.ui.component.LiquidGlassDefaults
 import com.mohit.emovibes.ui.menu.PlayerMenu
 import com.mohit.emovibes.ui.theme.PlayerBackgroundColorUtils
 import com.mohit.emovibes.ui.component.PlayerSliderColors
@@ -468,8 +470,11 @@ fun PlayerTopActions(
                 modifier =
                     Modifier
                         .size(40.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(textButtonColor)
+                        .liquidGlassStyle(
+                            shape = RoundedCornerShape(20.dp),
+                            containerColor = textBackgroundColor.copy(alpha = 0.15f),
+                            borderColor = textBackgroundColor.copy(alpha = 0.1f)
+                        )
                         .clickable {
                             val intent =
                                 Intent().apply {
@@ -486,7 +491,7 @@ fun PlayerTopActions(
                 Image(
                     painter = painterResource(R.drawable.share),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(iconButtonColor),
+                    colorFilter = ColorFilter.tint(textBackgroundColor),
                     modifier =
                         Modifier
                             .align(Alignment.Center)
@@ -501,8 +506,11 @@ fun PlayerTopActions(
                 modifier =
                     Modifier
                         .size(40.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(textButtonColor)
+                        .liquidGlassStyle(
+                            shape = RoundedCornerShape(20.dp),
+                            containerColor = textBackgroundColor.copy(alpha = 0.15f),
+                            borderColor = textBackgroundColor.copy(alpha = 0.1f)
+                        )
                         .clickable {
                             menuState.show {
                                 PlayerMenu(

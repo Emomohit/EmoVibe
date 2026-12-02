@@ -135,7 +135,7 @@ fun SwipeableMiniPlayerBox(
                         else MaterialTheme.colorScheme.surfaceContainer
                     )
                 } else {
-                    baseModifier.padding(horizontal = 12.dp)
+                    baseModifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 }
             }
             .let { baseModifier ->

@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -28,6 +29,7 @@ import androidx.navigation.NavController
 import com.mohit.emovibes.LocalPlayerConnection
 import com.mohit.emovibes.constants.SwipeSensitivityKey
 import com.mohit.emovibes.ui.component.BottomSheetState
+import com.mohit.emovibes.ui.component.liquidGlassStyle
 import com.mohit.emovibes.utils.rememberPreference
 import kotlin.math.roundToInt
 
@@ -81,8 +83,10 @@ private fun NewMiniPlayer(
                 .fillMaxWidth()
                 .height(64.dp)
                 .offset { IntOffset(offsetX.roundToInt(), 0) }
-                .clip(RoundedCornerShape(32.dp))
-                .background(color = MaterialTheme.colorScheme.surfaceContainer)
+                .liquidGlassStyle(
+                    shape = RoundedCornerShape(32.dp),
+                    containerColor = if (pureBlack) Color.Black.copy(alpha = 0.8f) else MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f)
+                )
         ) {
             NewMiniPlayerContent(
                 pureBlack = pureBlack,

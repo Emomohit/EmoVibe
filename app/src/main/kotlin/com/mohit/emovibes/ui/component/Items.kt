@@ -118,6 +118,8 @@ import com.mohit.emovibes.innertube.YouTube
 import com.mohit.emovibes.innertube.models.AlbumItem
 import com.mohit.emovibes.innertube.models.ArtistItem
 import com.mohit.emovibes.innertube.models.PlaylistItem
+import com.mohit.emovibes.ui.component.liquidGlassStyle
+import com.mohit.emovibes.ui.component.LiquidGlassDefaults
 import com.mohit.emovibes.innertube.models.SongItem
 import com.mohit.emovibes.innertube.models.YTItem
 import com.mohit.emovibes.models.ItemMetadata
@@ -406,13 +408,14 @@ fun LibraryAlbumSpotlightCard(
         if (isActive)
             MaterialTheme.colorScheme.secondaryContainer
         else
-            MaterialTheme.colorScheme.surfaceContainerLow,
+            LiquidGlassDefaults.glassContainerColor(),
         animationSpec = spring()
     )
 
     Card(
         shape = RoundedCornerShape(32.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
+        border = BorderStroke(LiquidGlassDefaults.GlassBorderWidth, LiquidGlassDefaults.glassBorderColor()),
         modifier = modifier
             .width(130.dp),
     ) {
@@ -477,9 +480,9 @@ fun LibraryArtistSpotlightCard(
     Card(
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            containerColor = LiquidGlassDefaults.glassContainerColor()
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(LiquidGlassDefaults.GlassBorderWidth, LiquidGlassDefaults.glassBorderColor()),
         modifier = modifier,
     ) {
         Row(
@@ -554,9 +557,9 @@ fun LibraryHeroFavoriteTile(
     Card(
         shape = expressiveHeroShape,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            containerColor = LiquidGlassDefaults.glassContainerColor()
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
+        border = BorderStroke(LiquidGlassDefaults.GlassBorderWidth, LiquidGlassDefaults.glassBorderColor()),
         modifier = modifier
     ) {
         Column(
@@ -674,9 +677,9 @@ fun LibraryPinnedCollectionTile(
     Card(
         shape = expressiveCardShape,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            containerColor = LiquidGlassDefaults.glassContainerColor()
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        border = BorderStroke(LiquidGlassDefaults.GlassBorderWidth, LiquidGlassDefaults.glassBorderColor()),
         modifier = modifier
     ) {
         Column(
